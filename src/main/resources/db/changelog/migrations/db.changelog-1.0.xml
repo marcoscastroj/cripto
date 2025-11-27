@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="1" author="marcos.castro">
+        <createTable tableName="users">
+            <column name="id" type="SERIAL">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="username" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password_hash" type="VARCHAR(256)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="display_name" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="marcos.castro">
+        <createTable tableName="matches">
+            <column name="id" type="SERIAL">
+                <constraints primaryKey="true"/>
+            </column>
+
+            <column name="user_id" type="INT">
+                <constraints nullable="false" foreignKeyName="fk_matches_user"
+                             references="users(id)"/>
+            </column>
+
+            <column name="player_move" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="cpu_move" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="result" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="encrypted_note" type="BYTEA"/>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueDate="NOW()">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
